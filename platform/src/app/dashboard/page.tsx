@@ -5,6 +5,7 @@ import DashboardPlanner from "./DashboardPlanner";
 import ProfileEditor from "./ProfileEditor";
 import FeatureDirectory from "./FeatureDirectory";
 import StudyNotes from "./StudyNotes";
+import StudyFlashcards from "./StudyFlashcards";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -23,6 +24,7 @@ export default async function DashboardPage() {
     </section>
     <ProfileEditor userId={user.id} initialName={name} initialInstitution={profile?.institution || ""} initialDepartment={profile?.department || ""} initialLevel={profile?.study_level || ""} />
     <StudyNotes userId={user.id} />
+    <StudyFlashcards userId={user.id} />
     <DashboardPlanner />
     <FeatureDirectory userId={user.id} />
   </main>;
