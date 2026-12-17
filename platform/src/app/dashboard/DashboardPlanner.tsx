@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 type Task = { id: string; title: string; due_at: string | null; completed_at: string | null; priority: string };
@@ -20,7 +20,7 @@ export default function DashboardPlanner() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const load = useCallback(async () => {
     const { data: auth } = await supabase.auth.getUser();
     if (!auth.user) return;
