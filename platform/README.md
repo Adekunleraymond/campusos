@@ -1,0 +1,36 @@
+# CampusOS application foundation
+
+This directory contains the Next.js application workspace, separate from the existing GitHub Pages marketing site.
+
+## Current state
+- Next.js + TypeScript application scaffold
+- Supabase browser/server client helpers using a publishable key
+- Student profile, department directory and feature waitlist schema
+- Database trigger that creates a profile automatically when an Auth user is created
+- Row Level Security policies and explicit Data API grants
+- Seed records for all 30 CampusOS departments
+- Private student task manager and timetable editor in the dashboard
+- Five versioned SQL migrations, including profile-trigger permissions hardening and optimized RLS policies
+
+This is a foundation, not a production-ready student platform. Authentication screens and the student dashboard are implemented but must be tested in a deployed environment. Institutional verification, junior safeguarding, operational departments, admin workflows, payments, messaging and maps are not yet enabled.
+
+## Local setup
+1. Install Node.js 22 or newer.
+2. Run `npm install` inside this directory.
+3. Configure the Supabase Auth site URL and redirect URL for your local/deployed app.
+4. Copy `.env.example` to `.env.local` and fill in the Supabase project URL and publishable key.
+5. Run `npm run dev`.
+
+The database migrations are in `supabase/migrations` and have been applied to the connected CampusOS Supabase project. The student planner is implemented against the private task and timetable tables; end-to-end browser testing is still pending.
+
+## Hosting
+The existing root site remains deployed on GitHub Pages. The dynamic application needs a server-capable host (for example, Vercel) and configured environment variables. GitHub Pages cannot run Next.js server routes or securely host backend secrets.
+
+## Security principles
+- Student data is private by default.
+- Row Level Security is required for every private table.
+- Junior accounts require separate safeguarding and age-appropriate product review before activation.
+- Location sharing must be explicit, revocable and limited to selected trusted contacts.
+- Payments must use an appropriately licensed payment provider; CampusOS must not casually hold user funds.
+- Do not collect real student documents until storage policies, access controls, retention and incident handling are implemented and reviewed.
+- Never commit `.env.local`, database passwords, service-role/secret keys, payment secrets or AI API keys.
