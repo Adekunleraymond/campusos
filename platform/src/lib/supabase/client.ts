@@ -1,4 +1,5 @@
 import { createBrowserClient } from "@supabase/ssr";
+import type { Database } from "./database.types";
 
 export function createClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -6,5 +7,5 @@ export function createClient() {
   if (!url || !key) {
     throw new Error("Supabase is not configured. Add the project URL and publishable key to platform/.env.local.");
   }
-  return createBrowserClient(url, key);
+  return createBrowserClient<Database>(url, key);
 }
