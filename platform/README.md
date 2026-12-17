@@ -16,6 +16,8 @@ This directory contains the Next.js application workspace, separate from the exi
 This is a foundation, not a production-ready student platform. Authentication screens and the student dashboard are implemented but must be tested in a deployed environment. Institutional verification, junior safeguarding, operational departments, admin workflows, payments, messaging and maps are not yet enabled.
 
 ## Local setup
+
+The current CI workflow runs on Node.js 22 and reports dependency audit advisories before lint/build checks.
 1. Install Node.js 22 or newer.
 2. Run `npm install` inside this directory.
 3. Configure the Supabase Auth site URL and redirect URL for your local/deployed app.
