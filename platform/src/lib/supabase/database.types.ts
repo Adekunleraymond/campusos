@@ -194,8 +194,11 @@ export type Database = {
       }
       earn_withdrawals: {
         Row: {
+          account_name: string
+          account_number: string
           admin_note: string | null
           amount: number
+          bank_name: string
           created_at: string
           fee: number
           id: string
@@ -208,8 +211,11 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          account_name?: string
+          account_number?: string
           admin_note?: string | null
           amount: number
+          bank_name?: string
           created_at?: string
           fee?: number
           id?: string
@@ -221,8 +227,11 @@ export type Database = {
           user_id: string
         }
         Update: {
+          account_name?: string
+          account_number?: string
           admin_note?: string | null
           amount?: number
+          bank_name?: string
           created_at?: string
           fee?: number
           id?: string
@@ -582,7 +591,15 @@ export type Database = {
         Args: { p_withdrawal_id: string }
         Returns: undefined
       }
-      earn_request_withdrawal: { Args: { p_amount: number }; Returns: string }
+      earn_request_withdrawal: {
+        Args: {
+          p_account_name: string
+          p_account_number: string
+          p_amount: number
+          p_bank_name: string
+        }
+        Returns: string
+      }
       earn_review_submission: {
         Args: { p_decision: string; p_note?: string; p_submission_id: string }
         Returns: undefined
