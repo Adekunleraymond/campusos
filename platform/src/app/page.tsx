@@ -13,7 +13,7 @@ export default function Home() {
       <div className="eyebrow"><span/> THE CAMPUSOS PLATFORM</div>
       <h1>Your student life.<br/><em>All connected.</em></h1>
       <p className="lead">One secure digital home for learning, earning, opportunities and the everyday student experience — from secondary school through graduate life.</p>
-      <div className="notice"><strong>Platform foundation in progress</strong><span>This is the application workspace. Student accounts and live services will be enabled after secure backend configuration.</span></div>
+      <div className="notice"><strong>Private testing preview</strong><span>The secure backend is connected. We are validating account access and student tools before opening registration more widely.</span></div>
       <div className="hero-actions"><Link className="primary-link" href="/auth">Explore student access →</Link></div>
     </section>
     <section className="section"><div className="section-heading"><div><div className="eyebrow">ONE PLATFORM</div><h2>Five education journeys</h2></div><p>Choose the edition that matches your current stage. The platform is designed to grow with you.</p></div>
