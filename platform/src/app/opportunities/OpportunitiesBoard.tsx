@@ -59,7 +59,7 @@ export default function OpportunitiesBoard({ userId, initialOpportunities, initi
   }
   async function createOpportunity(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy("create"); setMessage("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;\n    const form = new FormData(formElement);
     const payload = {
       title: String(form.get("title") || "").trim(), organization: String(form.get("organization") || "").trim(),
       opportunity_type: String(form.get("opportunity_type") || "scholarship"), summary: String(form.get("summary") || "").trim(),
@@ -70,7 +70,7 @@ export default function OpportunitiesBoard({ userId, initialOpportunities, initi
     };
     const { data, error } = await supabase.from("opportunities").insert(payload).select("*").single();
     if (error) setMessage(error.message);
-    else { if (data.status === "published") setItems(old => [data, ...old]); setMessage(data.status === "published" ? "Opportunity published." : "Draft saved. It is not visible to students yet."); event.currentTarget.reset(); }
+    else { if (data.status === "published") setItems(old => [data, ...old]); setMessage(data.status === "published" ? "Opportunity published." : "Draft saved. It is not visible to students yet."); formElement.reset(); }
     setBusy(null);
   }
 
