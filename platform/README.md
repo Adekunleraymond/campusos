@@ -30,6 +30,9 @@ The repository runs the platform lint and production build in GitHub Actions on 
 ## Hosting
 The existing root site remains deployed on GitHub Pages. The dynamic application needs a server-capable host (for example, Vercel) and configured environment variables. GitHub Pages cannot run Next.js server routes or securely host backend secrets.
 
+## Edition availability
+The Junior edition is represented in the product and database model, but account creation is deliberately blocked until guardian-consent, age-appropriate privacy, moderation and safety controls are implemented and reviewed.
+
 ## Security principles
 - Student data is private by default.
 - Row Level Security is required for every private table.
