@@ -165,6 +165,37 @@ export type Database = {
         }
         Relationships: []
       }
+      study_notes: {
+        Row: {
+          content: string
+          course_code: string | null
+          created_at: string
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content?: string
+          course_code?: string | null
+          created_at?: string
+          id?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          course_code?: string | null
+          created_at?: string
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       timetable_events: {
         Row: {
           course_code: string | null
