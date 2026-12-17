@@ -57,7 +57,7 @@ export default function FeatureDirectory({ userId }: { userId: string }) {
   }
 
   return <section className="feature-directory">
-    <div className="section-heading"><div><div className="eyebrow">30 CAMPUSOS DEPARTMENTS</div><h2>Explore what’s being built.</h2></div><p>See what is available, in development or planned. Join a department’s notification list to register your interest.</p></div>
+    <div className="section-heading"><div><div className="eyebrow">30 CAMPUSOS DEPARTMENTS</div><h2>Explore what’s being built.</h2></div><p>See what is available, in development or planned. Register interest in upcoming departments; automatic email notifications will be added later.</p></div>
     <div className="directory-controls">
       <input aria-label="Search departments" placeholder="Search departments…" value={search} onChange={e=>setSearch(e.target.value)} />
       <select aria-label="Filter by category" value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(item=><option key={item}>{item}</option>)}</select>
@@ -67,7 +67,7 @@ export default function FeatureDirectory({ userId }: { userId: string }) {
       {visible.map(item=><article className="department-card" key={item.id}>
         <div className="department-card-top"><span className={`tag status-${item.status}`}>{statusLabel[item.status]}</span><small>{item.category}</small></div>
         <h3>{item.name}</h3><p>{item.description}</p>
-        {item.status!=="available"&&<button disabled={busy===item.id||joined.includes(item.id)} onClick={()=>void join(item.id)}>{joined.includes(item.id)?"✓ You're on the list":busy===item.id?"Saving…":"Notify me when available"}</button>}
+        {item.status!=="available"&&<button disabled={busy===item.id||joined.includes(item.id)} onClick={()=>void join(item.id)}>{joined.includes(item.id)?"✓ You're on the list":busy===item.id?"Saving…":"Register interest"}</button>}
       </article>)}
     </div>
     {visible.length===0&&<p className="planner-empty">No departments match that search.</p>}
