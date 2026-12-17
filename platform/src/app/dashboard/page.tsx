@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import DashboardPlanner from "./DashboardPlanner";
 import ProfileEditor from "./ProfileEditor";
 import FeatureDirectory from "./FeatureDirectory";
-
+import StudyNotes from "./StudyNotes";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -22,6 +22,7 @@ export default async function DashboardPage() {
       <div className="profile-strip"><div><small>EDUCATION EDITION</small><strong>{(profile?.education_edition || "university").replaceAll("_"," ")}</strong></div><div><small>ACCOUNT EMAIL</small><strong>{user.email}</strong></div><div><small>INSTITUTION</small><strong>{profile?.institution || "Not added yet"}</strong></div></div>
     </section>
     <ProfileEditor userId={user.id} initialName={name} initialInstitution={profile?.institution || ""} initialDepartment={profile?.department || ""} initialLevel={profile?.study_level || ""} />
+    <StudyNotes userId={user.id} />
     <DashboardPlanner />
     <FeatureDirectory userId={user.id} />
   </main>;
