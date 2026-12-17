@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -24,6 +24,14 @@ export default function AuthPage() {
   const [edition,setEdition]=useState("university");
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error") === "confirmation") {
+      setMessage("We could not confirm that sign-in link. Request a fresh link and try again.");
+      setMode("login");
+    }
+  }, []);
 
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
