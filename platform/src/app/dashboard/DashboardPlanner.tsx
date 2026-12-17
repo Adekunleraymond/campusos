@@ -37,7 +37,27 @@ export default function DashboardPlanner() {
     setEvents((eventResult.data || []) as EventItem[]);
   }, [supabase]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    let cancelled = false;
+    async function initialise() {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user || cancelled) return;
+      setUserId(auth.user.id);
+      const [taskResult, eventResult] = await Promise.all([
+        supabase.from("student_tasks").select("id,title,due_at,completed_at,priority").order("completed_at", { ascending: true, nullsFirst: true }).order("due_at", { ascending: true, nullsFirst: false }).limit(8),
+        supabase.from("timetable_events").select("id,title,course_code,location,starts_at,ends_at").gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(8)
+      ]);
+      if (cancelled) return;
+      if (taskResult.error || eventResult.error) {
+        setNotice(taskResult.error?.message || eventResult.error?.message || "Could not load your planner.");
+        return;
+      }
+      setTasks((taskResult.data || []) as Task[]);
+      setEvents((eventResult.data || []) as EventItem[]);
+    }
+    void initialise();
+    return () => { cancelled = true; };
+  }, [supabase]);
 
   async function addTask(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
