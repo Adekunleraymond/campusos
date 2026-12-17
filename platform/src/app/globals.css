@@ -69,3 +69,5 @@
 .admin-row small{font-size:10px;color:var(--muted)}
 .admin-row select{width:145px;max-width:48%;border:1px solid var(--line);border-radius:7px;padding:8px;background:#090d1d;color:white;font:10px 'DM Sans',sans-serif}
 @media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-row{padding:12px}.admin-row select{width:132px}}
+
+.planner-form select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#090d1d;color:#f6f6ff;font:12px 'DM Sans',sans-serif}
