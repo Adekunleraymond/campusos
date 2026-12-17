@@ -35,6 +35,17 @@ The repository runs the platform lint and production build in GitHub Actions on 
 ## Hosting
 The existing root site remains deployed on GitHub Pages. The dynamic application needs a server-capable host (for example, Vercel) and configured environment variables. GitHub Pages cannot run Next.js server routes or securely host backend secrets.
 
+## Admin access
+Admin membership is intentionally not self-service. After the first verified administrator has registered, an owner must grant access in the Supabase SQL Editor:
+
+```sql
+insert into public.campusos_admins (user_id)
+select id from auth.users where email = 'YOUR_VERIFIED_ADMIN_EMAIL'
+on conflict (user_id) do nothing;
+```
+
+The admin page is protected by the membership table and database row-level security. Ordinary users cannot grant themselves admin access.
+
 ## Edition availability
 The Junior edition is represented in the product and database model, but account creation is deliberately blocked until guardian-consent, age-appropriate privacy, moderation and safety controls are implemented and reviewed.
 
