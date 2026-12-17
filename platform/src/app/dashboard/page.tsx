@@ -3,8 +3,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DashboardPlanner from "./DashboardPlanner";
 import ProfileEditor from "./ProfileEditor";
+import FeatureDirectory from "./FeatureDirectory";
 
-const tiles = [["Campus Learn","Learning resources and revision","In Development"],["Campus Planner","Timetables, tasks and reminders","In Development"],["Campus Opportunities","Scholarships and internships","Coming Soon"],["Campus Earn","Verified student tasks and gigs","Coming Soon"],["Campus Portfolio","Projects and skills","Coming Soon"],["Campus Connect","Events and campus community","Coming Soon"]];
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -22,6 +22,6 @@ export default async function DashboardPage() {
     </section>
     <ProfileEditor userId={user.id} initialName={name} initialInstitution={profile?.institution || ""} initialDepartment={profile?.department || ""} initialLevel={profile?.study_level || ""} />
     <DashboardPlanner />
-    <section className="dash-section"><div className="eyebrow">YOUR SERVICES</div><h2>One space. Many possibilities.</h2><div className="dash-grid">{tiles.map(([title,desc,status])=><article key={title}><span className={status==="In Development"?"tag dev":"tag"}>{status}</span><h3>{title}</h3><p>{desc}</p></article>)}</div></section>
+    <FeatureDirectory userId={user.id} />
   </main>;
 }
