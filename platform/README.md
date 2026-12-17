@@ -10,7 +10,7 @@ This directory contains the Next.js application workspace, separate from the exi
 - Database trigger that creates a profile automatically when an Auth user is created
 - Row Level Security policies and explicit Data API grants
 - Seed records for all 30 CampusOS departments
-- Private student task manager and timetable editor in the dashboard
+- Private student task manager with priorities/completion and editable timetable entries in the dashboard
 - Searchable 30-department directory with per-feature notification waitlists
 - Protected admin area for feature status management and aggregate waitlist counts
 - Ten versioned SQL migrations, including profile-trigger permissions hardening, optimized RLS policies and restricted profile edit columns
