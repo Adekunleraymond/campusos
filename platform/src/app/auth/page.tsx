@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 const editions = [
@@ -15,6 +16,7 @@ const editions = [
 type Mode = "signup" | "login" | "forgot";
 
 export default function AuthPage() {
+  const router=useRouter();
   const [mode,setMode]=useState<Mode>("signup");
   const [name,setName]=useState("");
   const [email,setEmail]=useState("");
@@ -44,7 +46,7 @@ export default function AuthPage() {
           }
         });
         if(error) throw error;
-        if(data.session) window.location.href="/dashboard";
+        if(data.session) router.push("/dashboard");
         else setMessage("Account request received. Check your email to confirm your address before signing in.");
       } else {
         const {error}=await supabase.auth.signInWithPassword({email,password});
