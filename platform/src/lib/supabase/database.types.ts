@@ -165,6 +165,37 @@ export type Database = {
         }
         Relationships: []
       }
+      study_flashcards: {
+        Row: {
+          answer: string
+          course_code: string | null
+          created_at: string
+          id: string
+          question: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer: string
+          course_code?: string | null
+          created_at?: string
+          id?: string
+          question: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answer?: string
+          course_code?: string | null
+          created_at?: string
+          id?: string
+          question?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       study_notes: {
         Row: {
           content: string
