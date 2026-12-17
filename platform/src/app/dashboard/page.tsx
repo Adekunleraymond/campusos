@@ -16,7 +16,7 @@ export default async function DashboardPage() {
   const { data: profile } = await supabase.from("profiles").select("display_name,education_edition,institution,department,study_level").eq("id", user.id).maybeSingle();
   const name = profile?.display_name || user.user_metadata?.display_name || "Student";
   return <main className="dashboard-shell">
-    <nav className="nav"><Link className="brand" href="/"><span className="brand-mark">C</span> Campus<span>OS</span></Link><div className="nav-actions"><Link className="nav-link" href="/opportunities">Opportunities ↗</Link>{adminMembership&&<Link className="nav-link" href="/admin">Admin ↗</Link>}<form action="/auth/signout" method="post"><button className="signout">Sign out</button></form></div></nav>
+    <nav className="nav"><Link className="brand" href="/"><span className="brand-mark">C</span> Campus<span>OS</span></Link><div className="nav-actions"><Link className="nav-link" href="/opportunities">Opportunities ↗</Link><Link className="nav-link" href="/earn">Campus Earn ↗</Link>{adminMembership&&<Link className="nav-link" href="/admin">Admin ↗</Link>}<form action="/auth/signout" method="post"><button className="signout">Sign out</button></form></div></nav>
     <section className="dash-hero">
       <div className="eyebrow"><span/> YOUR PERSONAL CAMPUS SPACE</div>
       <h1>Welcome, {name.split(" ")[0]}.</h1>
