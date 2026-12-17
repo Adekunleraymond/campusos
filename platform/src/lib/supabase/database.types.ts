@@ -58,6 +58,183 @@ export type Database = {
         }
         Relationships: []
       }
+      earn_submissions: {
+        Row: {
+          created_at: string
+          id: string
+          proof_url: string | null
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          reward_amount: number | null
+          status: string
+          submission_text: string
+          task_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          proof_url?: string | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reward_amount?: number | null
+          status?: string
+          submission_text: string
+          task_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          proof_url?: string | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reward_amount?: number | null
+          status?: string
+          submission_text?: string
+          task_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "earn_submissions_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "earn_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      earn_tasks: {
+        Row: {
+          capacity: number | null
+          category: string
+          created_at: string
+          created_by: string | null
+          deadline: string | null
+          description: string
+          id: string
+          reward_amount: number
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: number | null
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          deadline?: string | null
+          description: string
+          id?: string
+          reward_amount: number
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          capacity?: number | null
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          deadline?: string | null
+          description?: string
+          id?: string
+          reward_amount?: number
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      earn_wallet_ledger: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          description: string
+          entry_type: string
+          id: string
+          idempotency_key: string
+          reference_id: string
+          reference_type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          description: string
+          entry_type: string
+          id?: string
+          idempotency_key: string
+          reference_id: string
+          reference_type: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          description?: string
+          entry_type?: string
+          id?: string
+          idempotency_key?: string
+          reference_id?: string
+          reference_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      earn_withdrawals: {
+        Row: {
+          admin_note: string | null
+          amount: number
+          created_at: string
+          fee: number
+          id: string
+          net_amount: number | null
+          processed_at: string | null
+          processed_by: string | null
+          status: string
+          transaction_reference: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount: number
+          created_at?: string
+          fee?: number
+          id?: string
+          net_amount?: never
+          processed_at?: string | null
+          processed_by?: string | null
+          status?: string
+          transaction_reference: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number
+          created_at?: string
+          fee?: number
+          id?: string
+          net_amount?: never
+          processed_at?: string | null
+          processed_by?: string | null
+          status?: string
+          transaction_reference?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       feature_waitlist: {
         Row: {
           created_at: string
@@ -397,7 +574,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      earn_admin_update_withdrawal: {
+        Args: { p_note?: string; p_status: string; p_withdrawal_id: string }
+        Returns: undefined
+      }
+      earn_cancel_withdrawal: {
+        Args: { p_withdrawal_id: string }
+        Returns: undefined
+      }
+      earn_request_withdrawal: { Args: { p_amount: number }; Returns: string }
+      earn_review_submission: {
+        Args: { p_decision: string; p_note?: string; p_submission_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       education_edition:
