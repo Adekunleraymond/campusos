@@ -13,7 +13,7 @@ This directory contains the Next.js application workspace, separate from the exi
 - Private student task manager and timetable editor in the dashboard
 - Searchable 30-department directory with per-feature notification waitlists
 - Protected admin area for feature status management and aggregate waitlist counts
-- Eight versioned SQL migrations, including profile-trigger permissions hardening, optimized RLS policies and restricted profile edit columns
+- Ten versioned SQL migrations, including profile-trigger permissions hardening, optimized RLS policies and restricted profile edit columns
 
 This is a foundation, not a production-ready student platform. Authentication screens and the student dashboard are implemented but must be tested in a deployed environment. Institutional verification, junior safeguarding, operational departments, admin workflows, payments, messaging and maps are not yet enabled.
 
