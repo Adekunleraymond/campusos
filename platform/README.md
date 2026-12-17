@@ -13,9 +13,10 @@ This directory contains the Next.js application workspace, separate from the exi
 - Private student task manager with priorities/completion and editable timetable entries in the dashboard
 - Private Campus Learn notes with course codes, search, create/edit/delete and per-user row-level security
 - Private study flashcards with course tags, question/answer practice, flip-through review and per-user row-level security
+- Private Campus Finance income/expense tracker with categories, date filters and income/expense/net summaries
 - Searchable 30-department directory with per-feature notification waitlists
 - Protected admin area for feature status management and aggregate waitlist counts
-- Twelve versioned SQL migrations, including private study notes, profile-trigger permissions hardening, optimized RLS policies and restricted profile edit columns
+- Thirteen versioned SQL migrations, including private study notes, profile-trigger permissions hardening, optimized RLS policies and restricted profile edit columns
 - Initial PWA manifest and app icon for a future installable mobile experience
 
 This is a foundation, not a production-ready student platform. Authentication screens and the student dashboard are implemented but must be tested in a deployed environment. Institutional verification, Junior safeguarding, most operational departments, payments, messaging, maps and automatic waitlist email delivery are not yet enabled. The protected admin status manager is built but requires an owner to provision an approved administrator.
