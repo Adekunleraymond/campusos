@@ -26,7 +26,7 @@ This is a foundation, not a production-ready student platform. Authentication sc
 The current CI workflow runs on Node.js 22 and reports dependency audit advisories before lint/build checks.
 1. Install Node.js 22 or newer.
 2. Run `npm install` inside this directory.
-3. Configure the Supabase Auth site URL and redirect URL for your local/deployed app.
+3. Configure the Supabase Auth Site URL and redirect allowlist to include the stable Vercel branch URL used by `NEXT_PUBLIC_APP_URL` (plus localhost for local development).
 4. Copy `.env.example` to `.env.local` and fill in the Supabase project URL and publishable key.
 5. Run `npm run dev`.
 
