@@ -93,3 +93,25 @@
 .notes-editor-footer small{font-size:9px;color:var(--muted)}
 .notes-editor-footer .submit{margin:0;padding:11px 14px}
 @media(max-width:650px){.notes-workspace{grid-template-columns:1fr}.notes-sidebar{max-height:300px}.notes-list{max-height:190px}.notes-editor textarea{min-height:190px}}
+
+
+.flashcards-section{padding:15px 0 65px}
+.flashcards-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flashcard-practice,.flashcard-form{border:1px solid var(--line);border-radius:13px;background:linear-gradient(150deg,#171b35,#101326);padding:18px;min-width:0}
+.flashcard-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:15px}
+.flashcard-top span{font-size:10px;color:#c8baff}
+.flashcard-top small{font-size:10px;color:var(--muted)}
+.flashcard{width:100%;min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:25px;border:1px solid #a58aff66;border-radius:12px;background:radial-gradient(circle at 80% 10%,#8d77e933,transparent 45%),#0b1024;color:#fff;text-align:center;cursor:pointer}
+.flashcard.flipped{border-color:#6ddcb588;background:radial-gradient(circle at 80% 10%,#48bb9a22,transparent 45%),#0b1024}
+.flashcard small{font-size:9px;letter-spacing:1.5px;color:#bcaaff}
+.flashcard strong{font:600 19px 'Space Grotesk',sans-serif;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.flashcard-controls{display:flex;justify-content:space-between;gap:6px;margin-top:12px}
+.flashcard-controls button,.flashcard-delete{border:1px solid var(--line);border-radius:7px;padding:9px 10px;background:#ffffff08;color:#ddd8f7;font-size:10px;cursor:pointer}
+.flashcard-delete{margin-top:10px;color:#ffb4bd}
+.flashcard-form{display:grid;gap:12px;align-content:start}
+.flashcard-form h3{font:600 16px 'Space Grotesk',sans-serif;margin:0 0 3px}
+.flashcard-form label{display:grid;gap:6px;font-size:10px;color:var(--muted)}
+.flashcard-form input,.flashcard-form textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:11px;background:#090d1d;color:#f6f6ff;font:12px 'DM Sans',sans-serif}
+.flashcard-form textarea{resize:vertical;line-height:1.6}
+.flashcard-form .submit{margin:0}
+@media(max-width:650px){.flashcards-grid{grid-template-columns:1fr}.flashcard{min-height:210px}.flashcard-controls button{padding:8px 6px;font-size:9px}}
