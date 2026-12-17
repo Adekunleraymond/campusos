@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DashboardPlanner from "./DashboardPlanner";
 
-const tiles = [["Campus Learn","Learning resources and revision","In Development"],["Campus Planner","Timetables, tasks and reminders","Available"],["Campus Opportunities","Scholarships and internships","Coming Soon"],["Campus Earn","Verified student tasks and gigs","Coming Soon"],["Campus Portfolio","Projects and skills","Coming Soon"],["Campus Connect","Events and campus community","Coming Soon"]];
+const tiles = [["Campus Learn","Learning resources and revision","In Development"],["Campus Planner","Timetables, tasks and reminders","In Development"],["Campus Opportunities","Scholarships and internships","Coming Soon"],["Campus Earn","Verified student tasks and gigs","Coming Soon"],["Campus Portfolio","Projects and skills","Coming Soon"],["Campus Connect","Events and campus community","Coming Soon"]];
 
 export default async function DashboardPage() {
   const supabase = await createClient();
