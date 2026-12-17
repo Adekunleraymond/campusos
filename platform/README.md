@@ -10,7 +10,7 @@ This directory contains the Next.js application workspace, separate from the exi
 - Row Level Security policies and explicit Data API grants
 - Seed records for all 30 CampusOS departments
 - Private student task manager and timetable editor in the dashboard
-- Four versioned SQL migrations, including trigger permissions hardening
+- Five versioned SQL migrations, including profile-trigger permissions hardening and optimized RLS policies
 
 This is a foundation, not a production-ready student platform. Authentication screens and the student dashboard are implemented but must be tested in a deployed environment. Institutional verification, junior safeguarding, operational departments, admin workflows, payments, messaging and maps are not yet enabled.
 
