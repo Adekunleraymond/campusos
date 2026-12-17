@@ -37,3 +37,19 @@
 .profile-editor button{align-self:end;border:0;border-radius:8px;padding:11px;background:linear-gradient(110deg,#8c70ed,#637fff);color:white;font-size:11px;font-weight:700}
 .profile-editor p{grid-column:1/-1;margin:0;font-size:11px;color:#c7baff}
 @media(max-width:500px){.profile-editor form{grid-template-columns:1fr}}
+
+.feature-directory{padding:35px 0 85px}
+.directory-controls{display:grid;grid-template-columns:1fr 220px;gap:10px;margin:20px 0}
+.directory-controls input,.directory-controls select{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;background:#090d1d;color:#f6f6ff;font:12px 'DM Sans',sans-serif}
+.department-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.department-card{display:flex;flex-direction:column;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(150deg,#171b35,#101326);min-height:190px}
+.department-card-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.department-card-top small{font-size:9px;color:#a5abc2}
+.department-card h3{font:600 16px 'Space Grotesk',sans-serif;margin:17px 0 6px}
+.department-card p{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 15px}
+.department-card button{margin-top:auto;border:1px solid #a58aff66;border-radius:8px;padding:9px 11px;background:#8d77e91a;color:#dcd4ff;font-size:10px;font-weight:700;cursor:pointer}
+.department-card button:disabled{opacity:.65;cursor:default}
+.status-available{background:#164e3d;color:#8ce5c2}
+.status-pilot{background:#5b4a16;color:#ffe49a}
+@media(max-width:800px){.department-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.department-grid{grid-template-columns:1fr}.directory-controls{grid-template-columns:1fr}.department-card{min-height:160px}}
