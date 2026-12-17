@@ -1,6 +1,6 @@
 const departments = [
-["Campus Learn","Learning resources, notes, exam preparation, AI summaries, flashcards and practice questions.","▤","Available","Academics"],
-["Campus Planner","Timetables, assignments, study schedules, task lists and reminders.","◷","Available","Academics"],
+["Campus Learn","Learning resources, notes, exam preparation, AI summaries, flashcards and practice questions.","▤","In Development","Academics"],
+["Campus Planner","Timetables, assignments, study schedules, task lists and reminders.","◷","In Development","Academics"],
 ["Campus Finance","Student budgeting, expense tracking, savings goals and financial literacy.","₦","Coming Soon","Money"],
 ["Campus Skills","Digital and professional skills, guided learning paths and training.","✦","Coming Soon","Growth"],
 ["Campus Opportunities","Scholarships, grants, internships, competitions and fellowships.","↗","Coming Soon","Growth"],
@@ -51,7 +51,7 @@ function render(){
 }
 function showDepartment(d){
  const dialog=document.getElementById("departmentDialog");
- document.getElementById("dialogBody").innerHTML='<span class="status '+statusClass(d[3])+'">'+d[3]+'</span><h2>'+d[0]+'</h2><p>'+d[1]+'</p><p><b>Category:</b> '+d[4]+'</p><div class="dialog-note">'+(d[3]==="Available"?"This department is listed as available in the current CampusOS preview.":"This department is part of the CampusOS roadmap. It is not yet available for real use. We will update its status as development progresses.")+'</div>';
+ document.getElementById("dialogBody").innerHTML='<span class="status '+statusClass(d[3])+'">'+d[3]+'</span><h2>'+d[0]+'</h2><p>'+d[1]+'</p><p><b>Category:</b> '+d[4]+'</p><div class="dialog-note">'+(d[3]==="Available"?"This department is listed as available in the current CampusOS preview.":d[3]==="In Development"?"This department is being designed and built. It is not yet ready for real student use.":"This department is part of the CampusOS roadmap. It is not yet available for real use. We will update its status as development progresses.")+'</div>';
  dialog.showModal();
 }
 search.addEventListener("input",render);
