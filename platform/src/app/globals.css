@@ -71,3 +71,25 @@
 @media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-row{padding:12px}.admin-row select{width:132px}}
 
 .planner-form select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#090d1d;color:#f6f6ff;font:12px 'DM Sans',sans-serif}
+
+
+.study-notes-section{padding:15px 0 55px}
+.notes-workspace{display:grid;grid-template-columns:minmax(230px,0.8fr) minmax(0,1.5fr);gap:14px}
+.notes-sidebar,.notes-editor{border:1px solid var(--line);border-radius:13px;background:linear-gradient(150deg,#171b35,#101326);padding:16px;min-width:0}
+.notes-sidebar{display:flex;flex-direction:column;gap:10px;max-height:620px}
+.notes-new{border:0;border-radius:8px;padding:11px;background:linear-gradient(110deg,#8c70ed,#637fff);color:white;font-size:11px;font-weight:700;cursor:pointer}
+.notes-sidebar>input,.notes-editor input,.notes-editor textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:11px;background:#090d1d;color:#f6f6ff;font:12px 'DM Sans',sans-serif}
+.notes-list{display:grid;gap:7px;overflow:auto}
+.note-list-item{display:grid;gap:5px;text-align:left;padding:11px;border:1px solid transparent;border-radius:8px;background:#ffffff06;color:#f6f6ff;cursor:pointer}
+.note-list-item.selected{border-color:#a58aff88;background:#8d77e91a}
+.note-list-item strong{font-size:11px;overflow-wrap:anywhere}
+.note-list-item small,.note-list-item span{font-size:9px;color:var(--muted);line-height:1.5}
+.note-list-item span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notes-editor{display:grid;gap:12px;align-content:start}
+.notes-editor-heading,.notes-editor-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.notes-editor-heading strong{font:600 16px 'Space Grotesk',sans-serif}
+.notes-editor label{display:grid;gap:6px;font-size:10px;color:var(--muted)}
+.notes-editor textarea{resize:vertical;min-height:230px;line-height:1.65}
+.notes-editor-footer small{font-size:9px;color:var(--muted)}
+.notes-editor-footer .submit{margin:0;padding:11px 14px}
+@media(max-width:650px){.notes-workspace{grid-template-columns:1fr}.notes-sidebar{max-height:300px}.notes-list{max-height:190px}.notes-editor textarea{min-height:190px}}
