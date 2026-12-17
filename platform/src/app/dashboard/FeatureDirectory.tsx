@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 type Department = { id: string; name: string; description: string; category: string; status: "available" | "in_development" | "coming_soon" | "pilot" };
@@ -21,20 +21,24 @@ export default function FeatureDirectory({ userId }: { userId: string }) {
   const [busy,setBusy] = useState("");
   const [message,setMessage] = useState("");
 
-  const load = useCallback(async () => {
-    const [departmentResult,waitlistResult] = await Promise.all([
-      supabase.from("departments").select("id,name,description,category,status").order("name"),
-      supabase.from("feature_waitlist").select("department_id").eq("user_id",userId)
-    ]);
-    if (departmentResult.error || waitlistResult.error) {
-      setMessage(departmentResult.error?.message || waitlistResult.error?.message || "Could not load departments.");
-      return;
+  useEffect(() => {
+    let cancelled = false;
+    async function initialise() {
+      const [departmentResult,waitlistResult] = await Promise.all([
+        supabase.from("departments").select("id,name,description,category,status").order("name"),
+        supabase.from("feature_waitlist").select("department_id").eq("user_id",userId)
+      ]);
+      if (cancelled) return;
+      if (departmentResult.error || waitlistResult.error) {
+        setMessage(departmentResult.error?.message || waitlistResult.error?.message || "Could not load departments.");
+        return;
+      }
+      setDepartments((departmentResult.data || []) as Department[]);
+      setJoined((waitlistResult.data || []).map(item=>item.department_id));
     }
-    setDepartments((departmentResult.data || []) as Department[]);
-    setJoined((waitlistResult.data || []).map(item=>item.department_id));
+    void initialise();
+    return () => { cancelled = true; };
   },[supabase,userId]);
-
-  useEffect(()=>{ void load(); },[load]);
 
   const categories = useMemo(()=>["All",...Array.from(new Set(departments.map(item=>item.category))).sort()], [departments]);
   const visible = useMemo(()=>departments.filter(item=>{
