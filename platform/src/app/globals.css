@@ -55,3 +55,17 @@
 @media(max-width:520px){.department-grid{grid-template-columns:1fr}.directory-controls{grid-template-columns:1fr}.department-card{min-height:160px}}
 
 .auth-back{display:inline-block;margin-top:12px;border:0;background:transparent;color:#c3b5ff;font:600 11px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
+
+.admin-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 45px}
+.admin-stats article{display:grid;gap:9px;padding:17px;border:1px solid var(--line);border-radius:11px;background:#151a32}
+.admin-stats small{font-size:9px;color:var(--muted)}
+.admin-stats strong{font:700 27px 'Space Grotesk',sans-serif;color:#d9ceff}
+.admin-departments{padding:0 0 80px}
+.admin-table{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);background:#11162a}
+.admin-row:last-child{border-bottom:0}
+.admin-row>div{display:grid;gap:4px;min-width:0}
+.admin-row strong{font-size:12px}
+.admin-row small{font-size:10px;color:var(--muted)}
+.admin-row select{width:145px;max-width:48%;border:1px solid var(--line);border-radius:7px;padding:8px;background:#090d1d;color:white;font:10px 'DM Sans',sans-serif}
+@media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-row{padding:12px}.admin-row select{width:132px}}
