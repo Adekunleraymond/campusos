@@ -20,13 +20,17 @@ jobs:
         working-directory: platform
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Report dependency advisories
+        run: |
+          npm audit --json > /tmp/campusos-audit.json || true
+          node -e "const a=require('/tmp/campusos-audit.json'); for (const [name,v] of Object.entries(a.vulnerabilities||{})) console.log(name+': '+v.severity+'; fixAvailable='+JSON.stringify(v.fixAvailable))"
       - name: Run lint
         run: npm run lint
       - name: Build application
