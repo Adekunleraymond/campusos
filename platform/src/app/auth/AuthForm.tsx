@@ -31,9 +31,10 @@ export default function AuthForm({ initialError }: { initialError?: string }) {
     setMessage("");
     try {
       const supabase = createClient();
+      const appUrl = process.env.NEXT_PUBLIC_APP_URL || window.location.origin;
       if (mode === "forgot") {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + "/auth/callback?next=/auth/reset-password"
+          redirectTo: appUrl + "/auth/callback?next=/auth/reset-password"
         });
         if (error) throw error;
         setMessage("If an account exists for that email, a password-reset link has been sent.");
@@ -41,7 +42,7 @@ export default function AuthForm({ initialError }: { initialError?: string }) {
         const { data, error } = await supabase.auth.signUp({
           email, password,
           options: {
-            emailRedirectTo: window.location.origin + "/auth/callback",
+            emailRedirectTo: appUrl + "/auth/callback",
             data: { display_name: name, education_edition: edition }
           }
         });
