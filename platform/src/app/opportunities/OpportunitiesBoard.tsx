@@ -59,7 +59,8 @@ export default function OpportunitiesBoard({ userId, initialOpportunities, initi
   }
   async function createOpportunity(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy("create"); setMessage("");
-    const formElement = event.currentTarget;\n    const form = new FormData(formElement);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = {
       title: String(form.get("title") || "").trim(), organization: String(form.get("organization") || "").trim(),
       opportunity_type: String(form.get("opportunity_type") || "scholarship"), summary: String(form.get("summary") || "").trim(),
