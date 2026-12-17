@@ -1,28 +1,28 @@
 # CampusOS application foundation
 
-This directory contains the first application workspace, separate from the existing GitHub Pages marketing site.
+This directory contains the Next.js application workspace, separate from the existing GitHub Pages marketing site.
 
 ## Current state
 - Next.js + TypeScript application scaffold
-- Supabase browser/server client helpers
-- Initial relational schema for student profiles, department status and feature waitlists
-- Row Level Security policies for user-owned data
+- Supabase browser/server client helpers using a publishable key
+- Student profile, department directory and feature waitlist schema
+- Database trigger that creates a profile automatically when an Auth user is created
+- Row Level Security policies and explicit Data API grants
 - Seed records for all 30 CampusOS departments
 
-This is a foundation, not a production-ready student platform. Authentication screens, verified institutional onboarding, operational departments, admin workflows, payments, messaging and maps are not yet enabled.
+This is a foundation, not a production-ready student platform. Authentication screens and the student dashboard are implemented but must be tested in a deployed environment. Institutional verification, junior safeguarding, operational departments, admin workflows, payments, messaging and maps are not yet enabled.
 
 ## Local setup
-1. Install Node.js 20 or newer.
-2. Run npm install in this directory.
-3. Create a Supabase project.
-4. Copy .env.example to .env.local and fill in the Supabase project URL and publishable anon key.
-5. Apply supabase/migrations/001_initial_schema.sql in the Supabase SQL Editor.
-6. Run npm run dev.
+1. Install Node.js 22 or newer.
+2. Run `npm install` inside this directory.
+3. Configure the Supabase Auth site URL and redirect URL for your local/deployed app.
+4. Copy `.env.example` to `.env.local` and fill in the Supabase project URL and publishable key.
+5. Run `npm run dev`.
 
-Do not commit .env.local, service-role keys, database passwords, payment secrets or AI API keys. Use deployment environment variables for secrets.
+The database migrations are in `supabase/migrations` and have been applied to the connected CampusOS Supabase project.
 
 ## Hosting
-The existing root site remains deployed on GitHub Pages. The dynamic application needs a server-capable host (for example, Vercel) and a configured Supabase project. GitHub Pages cannot run Next.js server routes or securely host backend secrets.
+The existing root site remains deployed on GitHub Pages. The dynamic application needs a server-capable host (for example, Vercel) and configured environment variables. GitHub Pages cannot run Next.js server routes or securely host backend secrets.
 
 ## Security principles
 - Student data is private by default.
@@ -31,3 +31,4 @@ The existing root site remains deployed on GitHub Pages. The dynamic application
 - Location sharing must be explicit, revocable and limited to selected trusted contacts.
 - Payments must use an appropriately licensed payment provider; CampusOS must not casually hold user funds.
 - Do not collect real student documents until storage policies, access controls, retention and incident handling are implemented and reviewed.
+- Never commit `.env.local`, database passwords, service-role/secret keys, payment secrets or AI API keys.
