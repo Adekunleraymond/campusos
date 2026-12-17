@@ -5,6 +5,7 @@ This directory contains the Next.js application workspace, separate from the exi
 ## Current state
 - Next.js + TypeScript application scaffold
 - Supabase browser/server client helpers using a publishable key
+- Email confirmation, sign-in and password recovery flows
 - Student profile, department directory and feature waitlist schema
 - Database trigger that creates a profile automatically when an Auth user is created
 - Row Level Security policies and explicit Data API grants
