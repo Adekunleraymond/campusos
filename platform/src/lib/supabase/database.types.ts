@@ -91,6 +91,100 @@ export type Database = {
           },
         ]
       }
+      opportunities: {
+        Row: {
+          application_url: string | null
+          created_at: string
+          created_by: string | null
+          deadline: string | null
+          description: string
+          eligibility: string
+          id: string
+          location: string
+          opportunity_type: string
+          organization: string
+          source_url: string
+          status: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          deadline?: string | null
+          description?: string
+          eligibility?: string
+          id?: string
+          location?: string
+          opportunity_type: string
+          organization: string
+          source_url: string
+          status?: string
+          summary: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          application_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          deadline?: string | null
+          description?: string
+          eligibility?: string
+          id?: string
+          location?: string
+          opportunity_type?: string
+          organization?: string
+          source_url?: string
+          status?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      opportunity_tracking: {
+        Row: {
+          created_at: string
+          id: string
+          notes: string
+          opportunity_id: string
+          tracking_status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          notes?: string
+          opportunity_id: string
+          tracking_status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          notes?: string
+          opportunity_id?: string
+          tracking_status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "opportunity_tracking_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
