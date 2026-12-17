@@ -9,6 +9,8 @@ This directory contains the Next.js application workspace, separate from the exi
 - Database trigger that creates a profile automatically when an Auth user is created
 - Row Level Security policies and explicit Data API grants
 - Seed records for all 30 CampusOS departments
+- Private student task manager and timetable editor in the dashboard
+- Four versioned SQL migrations, including trigger permissions hardening
 
 This is a foundation, not a production-ready student platform. Authentication screens and the student dashboard are implemented but must be tested in a deployed environment. Institutional verification, junior safeguarding, operational departments, admin workflows, payments, messaging and maps are not yet enabled.
 
@@ -19,7 +21,7 @@ This is a foundation, not a production-ready student platform. Authentication sc
 4. Copy `.env.example` to `.env.local` and fill in the Supabase project URL and publishable key.
 5. Run `npm run dev`.
 
-The database migrations are in `supabase/migrations` and have been applied to the connected CampusOS Supabase project.
+The database migrations are in `supabase/migrations` and have been applied to the connected CampusOS Supabase project. The student planner is implemented against the private task and timetable tables; end-to-end browser testing is still pending.
 
 ## Hosting
 The existing root site remains deployed on GitHub Pages. The dynamic application needs a server-capable host (for example, Vercel) and configured environment variables. GitHub Pages cannot run Next.js server routes or securely host backend secrets.
