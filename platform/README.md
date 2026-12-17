@@ -14,8 +14,9 @@ This directory contains the Next.js application workspace, separate from the exi
 - Searchable 30-department directory with per-feature notification waitlists
 - Protected admin area for feature status management and aggregate waitlist counts
 - Ten versioned SQL migrations, including profile-trigger permissions hardening, optimized RLS policies and restricted profile edit columns
+- Initial PWA manifest and app icon for a future installable mobile experience
 
-This is a foundation, not a production-ready student platform. Authentication screens and the student dashboard are implemented but must be tested in a deployed environment. Institutional verification, junior safeguarding, operational departments, admin workflows, payments, messaging and maps are not yet enabled.
+This is a foundation, not a production-ready student platform. Authentication screens and the student dashboard are implemented but must be tested in a deployed environment. Institutional verification, Junior safeguarding, most operational departments, payments, messaging, maps and automatic waitlist email delivery are not yet enabled. The protected admin status manager is built but requires an owner to provision an approved administrator.
 
 ## Local setup
 
