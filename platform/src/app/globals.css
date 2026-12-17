@@ -53,3 +53,5 @@
 .status-pilot{background:#5b4a16;color:#ffe49a}
 @media(max-width:800px){.department-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.department-grid{grid-template-columns:1fr}.directory-controls{grid-template-columns:1fr}.department-card{min-height:160px}}
+
+.auth-back{display:inline-block;margin-top:12px;border:0;background:transparent;color:#c3b5ff;font:600 11px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
