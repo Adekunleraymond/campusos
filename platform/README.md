@@ -23,6 +23,9 @@ This is a foundation, not a production-ready student platform. Authentication sc
 
 The database migrations are in `supabase/migrations` and have been applied to the connected CampusOS Supabase project. The student planner is implemented against the private task and timetable tables; end-to-end browser testing is still pending.
 
+## Automated checks
+The repository runs the platform lint and production build in GitHub Actions on feature-branch pushes and pull requests targeting `main`.
+
 ## Hosting
 The existing root site remains deployed on GitHub Pages. The dynamic application needs a server-capable host (for example, Vercel) and configured environment variables. GitHub Pages cannot run Next.js server routes or securely host backend secrets.
 
