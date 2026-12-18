@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 type Task = { id: string; title: string; due_at: string | null; completed_at: string | null; priority: string };
 type EventItem = { id: string; title: string; course_code: string | null; location: string | null; starts_at: string; ends_at: string };
 
-export default function DashboardPlanner() {
+export default function DashboardPlanner({ mode = "all" }: { mode?: "all" | "tasks" | "timetable" }) {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [events, setEvents] = useState<EventItem[]>([]);
   const [userId, setUserId] = useState("");
@@ -110,7 +110,7 @@ export default function DashboardPlanner() {
     <div className="section-heading"><div><div className="eyebrow">CAMPUS PLANNER · EARLY ACCESS</div><h2>Your day, organised.</h2></div><p>Private tasks and timetable entries saved to your student account.</p></div>
     {notice && <p className="planner-notice" role="status">{notice}</p>}
     <div className="planner-grid">
-      <article className="planner-card">
+      {mode !== "timetable" && <article className="planner-card">
         <h3>Tasks & reminders</h3>
         <form className="planner-form" onSubmit={addTask}>
           <input aria-label="Task title" placeholder="What do you need to do?" minLength={2} maxLength={140} required value={taskTitle} onChange={e=>setTaskTitle(e.target.value)} />
@@ -126,8 +126,8 @@ export default function DashboardPlanner() {
             <button className="task-delete" type="button" aria-label="Delete task" onClick={()=>void deleteTask(task.id)}>×</button>
           </div>)}
         </div>
-      </article>
-      <article className="planner-card">
+      </article>}
+      {mode !== "tasks" && <article className="planner-card">
         <h3>Upcoming timetable</h3>
         <form className="planner-form" onSubmit={addEvent}>
           <input aria-label="Class or event title" placeholder="Course or activity" minLength={2} maxLength={120} required value={eventTitle} onChange={e=>setEventTitle(e.target.value)} />
@@ -139,7 +139,7 @@ export default function DashboardPlanner() {
           {events.length === 0 && <p className="planner-empty">No upcoming classes yet. Add one above.</p>}
           {events.map(item=><div className="event-item" key={item.id}><span className="event-dot"/><div><strong>{item.title}{item.course_code ? " · "+item.course_code : ""}</strong><small>{dateLabel(item.starts_at)} – {new Date(item.ends_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}{item.location ? " · "+item.location : ""}</small></div><button className="task-delete" type="button" aria-label="Delete timetable entry" onClick={()=>void deleteEvent(item.id)}>×</button></div>)}
         </div>
-      </article>
+      </article>}
     </div>
   </section>;
 }
