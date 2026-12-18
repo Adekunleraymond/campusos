@@ -161,12 +161,12 @@
 .earn-page-nav a.active{background:#8d77e933;color:#e6ddff;border:1px solid #a58aff55}
 .earn-page-intro{margin:0 0 22px}.earn-page-intro>span{font-size:9px;letter-spacing:1.6px;color:#bcaaff;font-weight:800}.earn-page-intro h2{font:600 27px 'Space Grotesk',sans-serif;margin:8px 0}.earn-page-intro p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
 .earn-overview-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 28px}.earn-overview-links a{display:grid;gap:8px;padding:18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(150deg,#171b35,#101326);text-decoration:none}.earn-overview-links strong{font:600 16px 'Space Grotesk',sans-serif}.earn-overview-links span{font-size:11px;color:var(--muted);line-height:1.5}
-.earn-page-overview .earn-toolbar,.earn-page-overview .earn-layout,.earn-page-overview .earn-submit-form,.earn-page-overview .earn-history-grid,.earn-page-overview .earn-admin{display:none}
-.earn-page-tasks .earn-stats,.earn-page-tasks .earn-history-grid,.earn-page-tasks .earn-admin{display:none}.earn-page-tasks .earn-layout{display:block}.earn-page-tasks .earn-layout>aside{display:none}
-.earn-page-submissions .earn-stats,.earn-page-submissions .earn-toolbar,.earn-page-submissions .earn-layout,.earn-page-submissions .earn-submit-form,.earn-page-submissions .earn-admin{display:none}.earn-page-submissions .earn-history-grid{display:block;margin-top:0}.earn-page-submissions .earn-history-grid>section:last-child{display:none}
-.earn-page-wallet .earn-toolbar,.earn-page-wallet .earn-submit-form,.earn-page-wallet .earn-history-grid,.earn-page-wallet .earn-admin{display:none}.earn-page-wallet .earn-layout{display:block}.earn-page-wallet .earn-layout>div{display:none}.earn-page-wallet .earn-wallet{position:static;margin:0}
-.earn-page-withdrawals .earn-toolbar,.earn-page-withdrawals .earn-layout,.earn-page-withdrawals .earn-submit-form,.earn-page-withdrawals .earn-admin{display:none}.earn-page-withdrawals .earn-history-grid{display:block;margin-top:0}.earn-page-withdrawals .earn-history-grid>section:first-child{display:none}
-.earn-page-admin .earn-stats,.earn-page-admin .earn-toolbar,.earn-page-admin .earn-layout,.earn-page-admin .earn-submit-form,.earn-page-admin .earn-history-grid{display:none}.earn-page-admin .earn-admin{display:block;margin-top:0}
+
+
+
+
+
+
 @media(max-width:520px){.earn-overview-links{grid-template-columns:1fr}.earn-page-intro h2{font-size:23px}}
 
 
@@ -220,3 +220,5 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a58affaa!impo
 @media(max-width:760px){.dashboard-shell>.nav{height:auto;min-height:70px;align-items:flex-start;gap:12px;padding:14px 0;flex-wrap:wrap}.dashboard-shell>.nav .brand{flex:0 0 auto}.dashboard-shell>.nav .nav-actions{flex:1 1 100%;justify-content:flex-start;gap:10px;overflow-x:auto;padding:3px 0 7px;scrollbar-width:thin}.dashboard-shell>.nav .nav-actions .nav-link{white-space:nowrap}.dash-hero{padding-top:58px}.dash-hero::after{right:-65px;top:0;width:190px;height:190px}.department-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.department-card{padding:15px;min-height:185px}}
 @media(max-width:480px){.dash-hero h1{font-size:clamp(38px,11vw,48px);letter-spacing:-2px}.dash-hero>p{font-size:13px}.department-grid{grid-template-columns:1fr}.department-card{min-height:160px}.profile-strip{gap:14px}.profile-strip div{min-width:calc(50% - 14px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.earn-wallet-balance{padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(130deg,#8d77e922,#ffffff05);margin-bottom:18px}.earn-wallet-balance strong{display:block;font:700 32px 'Space Grotesk',sans-serif;margin:8px 0}.earn-wallet-balance small{font-size:10px;letter-spacing:1.2px;color:var(--muted)}.earn-wallet-balance p{font-size:12px;color:var(--muted);line-height:1.6}
